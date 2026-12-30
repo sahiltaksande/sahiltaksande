@@ -196,26 +196,27 @@ Extended the first project’s microservices with centralized observability and 
 
 ```mermaid
 graph LR
-    EKS["EKS Workloads"] --> OBS["Prometheus + Alertmanager"]
-    OBS --> AGENT["AI Agent - Gemini"]
+    EKS["EKS Workloads"] --> PROM["Prometheus"]
+    PROM --> ALERT["Alertmanager"]
+    ALERT -->|Webhook| AGENT["AI Agent - Gemini"]
     MCP["MCP - Live Evidence"] --> AGENT
-    RAG["RAG - Runbooks"] --> AGENT
-    AGENT --> DASH["Incident Dashboard"]
-    DASH --> FIX["Approved Recovery"]
+    RAG["RAG - Qdrant Runbooks"] --> AGENT
+    AGENT -->|Incident Report| DASH["Dashboard"]
+    AGENT -.-> TRACE["Langfuse"]
 
     classDef cluster fill:#245BC5,stroke:#1E40AF,color:#FFFFFF,font-size:18px;
     classDef monitor fill:#C2410C,stroke:#9A3412,color:#FFFFFF,font-size:18px;
     classDef reasoning fill:#7542B9,stroke:#6036A1,color:#FFFFFF,font-size:18px;
     classDef evidence fill:#0F766E,stroke:#115E59,color:#FFFFFF,font-size:18px;
     classDef dashboard fill:#1976D2,stroke:#1257A3,color:#FFFFFF,font-size:18px;
-    classDef recovery fill:#15803D,stroke:#166534,color:#FFFFFF,font-size:18px;
+    classDef telemetry fill:#374151,stroke:#6B7280,color:#FFFFFF,font-size:18px;
 
     class EKS cluster;
-    class OBS monitor;
+    class PROM,ALERT monitor;
     class AGENT reasoning;
     class MCP,RAG evidence;
     class DASH dashboard;
-    class FIX recovery;
+    class TRACE telemetry;
 ```
 
 - Integrated Prometheus, Alertmanager, Grafana, Loki and Alloy for metrics, alerting and workload logs.
